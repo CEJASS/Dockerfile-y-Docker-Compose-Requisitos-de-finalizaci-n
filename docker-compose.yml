@@ -1,0 +1,29 @@
+# Docker Compose - Practica 7
+# Aplicacion Hola Mundo con Flask y MySQL
+# Autor: Carlos Jassiel
+
+services:
+  # Servicio de la aplicacion web (Python/Flask)
+  aplicacion_web:
+    build: .
+    container_name: flask_hola_mundo
+    ports:
+      - "8080:5000"
+    depends_on:
+      mysql_server:
+        condition: service_started
+    restart: unless-stopped
+
+  # Servicio de base de datos MySQL
+  mysql_server:
+    image: mysql:8.0
+    container_name: mysql_hola_mundo
+    environment:
+      MYSQL_ROOT_PASSWORD: mi_password_seguro
+      MYSQL_DATABASE: hola_mundo_db
+    volumes:
+      - datos_mysql:/var/lib/mysql
+    restart: unless-stopped
+
+volumes:
+  datos_mysql:
